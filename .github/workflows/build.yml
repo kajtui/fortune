@@ -2,7 +2,18 @@ name: Build
 on: [push, workflow_dispatch]
 jobs:
   build:
+    runs-on: name: Build
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
     runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "Dziala"
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o kolo-fortuny-mod.zip
